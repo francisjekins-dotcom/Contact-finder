@@ -33,6 +33,7 @@ main {
 
 #tools {
   margin: 0;
+  row-gap: 5px;
   display: grid;
   justify-items: start;
   align-items: center;
