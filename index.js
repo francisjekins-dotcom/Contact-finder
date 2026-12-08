@@ -27,12 +27,76 @@ const error = (errorMsg, errorPosition) => {
 function render(contactArr, pattern) {
   searchResults.innerHTML = "";
   const keyWords = new RegExp(pattern, "i");
-  const filtered = contactArr.filter((contact) => {
-    return keyWords.test(contact.name);
+  const filteredName = contactArr.filter((contact) => {
+    return keyWords.test(contact.name)
   });
-  filtered.forEach((contact) => {
-    renderContact(contact);
+    const filteredEmail = contactArr.filter((contact) => {
+    return keyWords.test(contact.email)
   });
+    const filteredNumber = contactArr.filter((contact) => {
+    return keyWords.test(contact.phone)
+  });
+  let allSearch = []
+  // if (filteredEmail !== filteredName && filteredEmail !== filteredNumber){
+  //   allSearch.push(filteredEmail)
+  // } 
+  if (filteredName === filteredNumber){
+    // allSearch = [...filteredName, "a"]
+    allSearch.push(filteredName)
+    console.log("yes")
+  } else if (filteredName !== filteredNumber) {
+    allSearch.push(filteredName)
+    allSearch.push(filteredNumber)
+    // allSearch = [...filteredNumber, "b"]
+    // allSearch = [...filteredName]
+    console.log("no")
+  } 
+   if (filteredName === filteredEmail) {
+    allSearch.push(filteredName)
+    // allSearch = [...filteredName, "c"]
+    console.log("ye")
+  } else if (filteredName !== filteredEmail) {
+    allSearch.push(filteredEmail)
+    allSearch.push(filteredName)  
+    // allSearch = [...filteredEmail, "d"]
+    // allSearch = [...filteredName]
+    console.log("na")
+  }
+   if (filteredNumber === filteredEmail) {
+    // allSearch = [...filteredNumber, "e"]
+    allSearch.push(filteredNumber)
+    console.log("y")
+  } else if (filteredNumber !== filteredEmail) {
+    allSearch.push(filteredNumber)
+    allSearch.push(filteredEmail)
+    // allSearch = [...filteredEmail, "f"]
+    // allSearch = [...filteredNumber]
+    console.log("n")
+  }
+  // if (filteredNumber !== filteredName){
+  //   allSearch.push(filteredName)
+  // } 
+  // allSearch = [...filteredname, ...filteredemail, ...filteredNumber]
+let map = allSearch.map(element => {
+  if (element.length > 0) {
+    return element
+      }
+}).filter(element => {
+  return element !== undefined // or just return element this checks if element is truthy and return it
+}).splice(0, 1).flat()
+
+console.log(map)
+map.forEach(element => {
+  renderContact(element)
+})
+//   console.log(allSearch)
+//   console.log(filteredName)
+// console.log(filteredEmail)
+// console.log(filteredNumber)
+  // filtered.forEach( contact => {
+  //   renderContact(contact)
+  //   })
+  //   console.log(filtered)
 }
 function renderContact(contactObj) {
   const { name, email, phone } = contactObj;
