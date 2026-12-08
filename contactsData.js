@@ -1,5 +1,6 @@
 export const contactArr = [
   { name: "John Smith", email: "john.smith@gmail.com", phone: "0902-203-0436" },
+  { name: "John Smith", email: "john.smith@gmail.com", phone: "0902-203-0436" },
   {
     name: "Kofi Mensah",
     email: "kofi.mensah@yahoo.com",
